@@ -166,7 +166,7 @@ st.markdown(
     """
     <hr>
     <center>
-    <h4>✨ Built using Streamlit, Scikit-Learn & GridSearchCV ✨</h4>
+    <h4> Built using Streamlit, Scikit-Learn & GridSearchCV </h4>
     </center>
     """,
     unsafe_allow_html=True
