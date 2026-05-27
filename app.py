@@ -7,7 +7,6 @@ import pickle
 # ------------------------------------------------
 st.set_page_config(
     page_title="Heart Disease Classification",
-    page_icon="🫀",
     layout="wide"
 )
 
@@ -27,7 +26,7 @@ le_dict = pickle.load(open("models/label_encoders.pkl", "rb"))
 # Title
 # ------------------------------------------------
 st.markdown(
-    "<h1 class='main-title'>🫀 Heart Disease Classification App</h1>",
+    "<h1 class='main-title'>Heart Disease Classification App</h1>",
     unsafe_allow_html=True
 )
 
@@ -35,7 +34,7 @@ st.markdown(
     """
     <div class='info-box'>
     Predict whether a patient has Heart Disease or Not
-    using Decision Tree Classification 🚀
+    using Decision Tree Classification 
     </div>
     """,
     unsafe_allow_html=True
@@ -44,7 +43,7 @@ st.markdown(
 # ------------------------------------------------
 # Sidebar
 # ------------------------------------------------
-st.sidebar.header("⚙️ Model Information")
+st.sidebar.header(" Model Information")
 st.sidebar.success("Algorithm : Decision Tree Classifier")
 st.sidebar.success("Hyperparameter Tuning : GridSearchCV")
 st.sidebar.success("Dataset : Heart Disease")
@@ -70,7 +69,7 @@ angina_dict = {"Yes": "yes", "No": "no"}
 # ------------------------------------------------
 # User Inputs
 # ------------------------------------------------
-st.subheader("🧾 Enter Patient Details")
+st.subheader(" Enter Patient Details")
 
 col1, col2, col3 = st.columns(3)
 
@@ -93,7 +92,7 @@ with col3:
 # ------------------------------------------------
 # Prediction
 # ------------------------------------------------
-if st.button("🎯 Predict Heart Disease"):
+if st.button(" Predict Heart Disease"):
 
     def encode(le, val):
         return le.transform([val])[0]
@@ -118,12 +117,12 @@ if st.button("🎯 Predict Heart Disease"):
     pred_label = classes[prediction[0]]
 
     if pred_label == "Disease":
-        result = "⚠️ Heart Disease Detected"
-        message = "🏥 Please consult a cardiologist immediately."
+        result = " Heart Disease Detected"
+        message = " Please consult a cardiologist immediately."
         confidence = probability[0][prediction[0]] * 100
     else:
-        result = "✅ No Heart Disease"
-        message = "💚 The patient appears to be in good cardiac health."
+        result = " No Heart Disease"
+        message = " The patient appears to be in good cardiac health."
         confidence = probability[0][prediction[0]] * 100
 
     st.markdown(
@@ -143,7 +142,7 @@ if st.button("🎯 Predict Heart Disease"):
 # Feature Descriptions
 # ------------------------------------------------
 st.markdown("---")
-st.subheader("📖 Feature Meanings")
+st.subheader(" Feature Meanings")
 
 with st.expander("Sex"):
     st.write("• Male\n• Female")
